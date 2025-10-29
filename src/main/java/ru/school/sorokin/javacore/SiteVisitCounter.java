@@ -4,5 +4,5 @@ public interface SiteVisitCounter {
 
     void incrementVisitCounter();
 
-    void getVisitCounter();
+    int getVisitCounter();
 }

@@ -4,7 +4,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class ReentrantLockCounter implements SiteVisitCounter {
 
-    private static int counter = 0;
+    private int counter = 0;
     private final ReentrantLock lock = new ReentrantLock();
     private static final int TIME_TO_SLEEP = 100;
 
@@ -16,7 +16,7 @@ public class ReentrantLockCounter implements SiteVisitCounter {
             try {
                 Thread.sleep(TIME_TO_SLEEP);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
             }
         } finally {
             lock.unlock();
@@ -24,10 +24,10 @@ public class ReentrantLockCounter implements SiteVisitCounter {
     }
 
     @Override
-    public void getVisitCounter() {
+    public int getVisitCounter() {
         lock.lock();
         try {
-            System.out.println("Счётчик для ReentrantLock: " + counter);
+            return counter;
         } finally {
             lock.unlock();
         }

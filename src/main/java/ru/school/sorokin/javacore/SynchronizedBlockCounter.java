@@ -2,8 +2,8 @@ package ru.school.sorokin.javacore;
 
 public class SynchronizedBlockCounter implements SiteVisitCounter {
 
-    private static Integer counter = 0;
-    private static final Object monitor = new Object();
+    private Integer counter = 0;
+    private final Object monitor = new Object();
     private static final int TIME_TO_SLEEP = 100;
 
     @Override
@@ -13,14 +13,14 @@ public class SynchronizedBlockCounter implements SiteVisitCounter {
             try {
                 Thread.sleep(TIME_TO_SLEEP);
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
             }
         }
     }
 
     @Override
-    public void getVisitCounter() {
-        System.out.println("Счётчик для synchronizedBlock: " + counter);
+    public int getVisitCounter() {
+        return counter;
     }
 }
 

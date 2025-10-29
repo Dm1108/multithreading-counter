@@ -30,10 +30,10 @@ public class MultithreadingSiteVisitor {
         for (Thread thread : threads) {
             thread.join();
         }
-        end = System.currentTimeMillis() - start;
+        end = System.currentTimeMillis();
     }
 
-    public void getTotalTimeOfHandling() {
-        System.out.println(end);
+    public long getTotalTimeOfHandling() {
+        return end - start;
     }
 }
